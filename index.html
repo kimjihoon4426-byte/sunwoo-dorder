@@ -14,8 +14,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
-:root{--bg:#eef2ef;--card:#fff;--ink:#16222b;--sub:#5d6b73;--line:#d5ddd8;--green:#1f6f50;--on-green:#fff;--hl:#fff3b8;--star:#c48a00;--err:#b3261e}
-@media (prefers-color-scheme:dark){:root{--bg:#121a17;--card:#1b2622;--ink:#e8efeb;--sub:#9fb0a8;--line:#2f3e38;--green:#4cb98a;--on-green:#0b1712;--hl:#3d3a17;--star:#f0c040;--err:#f2867e}}
+:root{--im:#c8620f;--im-bg:#fdeede;--ap:#6d3fc0;--ap-bg:#efe8fb;--ok-bg:#e2f3ea;--cxl:#c0392b;--cx-bg:#fdecea;--bg:#eef2ef;--card:#fff;--ink:#16222b;--sub:#5d6b73;--line:#d5ddd8;--green:#1f6f50;--on-green:#fff;--hl:#fff3b8;--star:#c48a00;--err:#b3261e}
+@media (prefers-color-scheme:dark){:root{--im:#f0a05a;--im-bg:#3a2614;--ap:#b79af0;--ap-bg:#2a2140;--ok-bg:#16301f;--cxl:#e0685a;--cx-bg:#3a1c19;--bg:#121a17;--card:#1b2622;--ink:#e8efeb;--sub:#9fb0a8;--line:#2f3e38;--green:#4cb98a;--on-green:#0b1712;--hl:#3d3a17;--star:#f0c040;--err:#f2867e}}
 *,*:before,*:after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:17px;line-height:1.5}
@@ -67,6 +67,39 @@ input:focus,textarea:focus,select:focus{border-color:var(--green);outline:0}
 .pn .step button{flex:none;width:42px;height:46px;font-size:24px}
 .pn .step input{flex:1;min-width:0;width:auto;height:46px;font-size:20px}
 .tot{margin-top:10px;font-size:15px;color:var(--sub);min-height:22px}.tot b{color:var(--ink);font-size:18px}.tot:empty{display:none}
+.card table td:last-child{white-space:nowrap}
+.card.ev{border-color:var(--im);box-shadow:0 0 0 1px var(--im)}
+.card.ev.ap{border-color:var(--ap);box-shadow:0 0 0 1px var(--ap)}
+.evc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
+.evc span{border-radius:999px;padding:6px 13px;font-size:15px;font-weight:700;background:var(--im-bg);color:var(--im)}
+.evc span.ap{background:var(--ap-bg);color:var(--ap)}
+.evc span:before{content:"● ";font-size:12px}
+.tg2{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;margin:4px 6px 0 0;white-space:nowrap;background:var(--im-bg);color:var(--im);border:1px solid var(--im)}
+.tg2.ap{background:var(--ap-bg);color:var(--ap);border-color:var(--ap)}
+.tg2.nw{background:var(--ok-bg);color:var(--green);border-color:var(--green)}
+.tg2.dl{background:var(--cx-bg);color:var(--cxl);border-color:var(--cxl)}
+.card td.q{text-align:right;white-space:nowrap;vertical-align:top}
+.card td.q small{color:var(--sub);font-weight:400}
+.card td.q .old{display:block;font-size:14px;font-weight:700;color:var(--im)}
+.card td.q .old.ap{color:var(--ap)}
+.card tr.del td.nm>span:first-child{text-decoration:line-through;color:var(--sub)}
+.card tr.del td.q{color:var(--sub);font-weight:400}
+.hx{margin:12px 0 0;border-top:1px dashed var(--line);padding-top:8px;font-size:15px}
+.hx summary{cursor:pointer;font-weight:700;padding:4px 0}
+.hx ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:7px}
+.hx li{color:var(--sub);line-height:1.4}.hx li b{color:var(--ink)}
+.hx li.u b{color:var(--im)}.hx li.u.ap b{color:var(--ap)}
+.hx li .tm{font-weight:700;color:var(--ink);margin-right:6px}
+.okb{display:block;width:100%;margin-top:12px;border:2px solid var(--im);background:var(--card);color:var(--im);font:inherit;font-size:18px;font-weight:900;border-radius:12px;padding:13px;cursor:pointer}
+.card.ap .okb{border-color:var(--ap);color:var(--ap)}
+.fl{display:flex;gap:8px;margin:6px 0 4px}
+.fl button{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:10px 4px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;line-height:1.3}
+.fl button b{display:block;font-size:24px;font-weight:900}
+.fl button[aria-pressed=true]{border-color:var(--green);background:var(--green);color:var(--on-green)}
+.fl button.c b{color:var(--im)}.fl button.c[aria-pressed=true]{background:var(--im);border-color:var(--im)}.fl button.c[aria-pressed=true] b{color:#fff}
+.unl{font-size:15px;font-weight:700;margin:6px 0 2px}.unl .im{color:var(--im)}.unl .ap{color:var(--ap)}
+.bs{margin:0 0 8px;font-size:14px;color:var(--sub)}
+.lgd{font-size:13px;color:var(--sub);margin:2px 0 10px}
 .mdl{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
 .mdl .mbox{background:var(--card);color:var(--ink);width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:18px 16px 20px;max-height:88%;overflow:auto;display:grid;gap:12px}
 .mdl h2{margin:0;font-size:22px;line-height:1.3}
@@ -135,7 +168,7 @@ var sb=null;
 try{sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}catch(e){}
 var S={role:null,items:[],byId:{},branchId:null,branchName:"",orders:{},count:{},fav:{},pend:[]};
 var B={date:"",from:"",Q:{},edit:false,memo:"",chip:"전체",qs:"",only:false,done:null,busy:false};
-var A={date:"",branches:[],reqs:[],orders:{},log:[],busy:false,tab:"orders"};
+var A={fl:"all",date:"",branches:[],reqs:[],orders:{},log:[],busy:false,tab:"orders"};
 
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -392,6 +425,8 @@ async function fetchAdmin(){
   A.orders={};o.data.forEach(function(x){var q={};x.order_lines.forEach(function(l){q[l.item_id]=num(l.qty)});A.orders[x.branch_id+"|"+x.delivery_date]={q:q,memo:x.memo}});
   var lg=await sb.from("activity_log").select("at,text").order("at",{ascending:false}).limit(15);
   A.log=lg.error?[]:lg.data;
+  var ev=await sb.from("order_events").select("id,at,branch_id,delivery_date,kind,via,req_at,moved_from,moved_to,before,after,seen_at").eq("delivery_date",A.date).order("at",{ascending:true});
+  A.ev={};if(!ev.error)ev.data.forEach(function(e){(A.ev[e.branch_id]=A.ev[e.branch_id]||[]).push(e)});
 }
 async function loadAdmin(){
   if(!A.date)A.date=tmr();
@@ -413,6 +448,61 @@ function cmp(r){
   var mv=r.kind==="납품일변경";
   return '<table><tr><th>품명</th><th>'+(mv?fmt(r.delivery_date)+' 기존':'기존')+'</th><th>'+(mv?fmt(r.to_date)+' 반영 후':'반영 후')+'</th></tr>'+sortedIds(all).map(function(k){var x=b[k]||0,y=a[k]||0;return '<tr><td>'+esc(nm(k))+'</td><td style="font-weight:400">'+(x?x+un(k):'-')+'</td><td>'+(y?y+un(k):'삭제')+'</td></tr>'}).join('')+'</table>';
 }
+/* ===== 변경 이력 (order_events): 마감 전 직접 변경 / 23시 이후 승인 변경, 사장님이 [확인함]을 누르면 표시 해제 ===== */
+function qtyHtml(it,q){
+  if(!it)return '<b>'+q+'</b>';
+  var u=esc(it.unit);
+  if(it.pack_qty>1){var sb=split(it,q);if(sb[0]>0)return '<b>'+sb[0]+'박스'+(sb[1]>0?' + '+sb[1]+u:'')+'</b> <small>('+sp(q)+u+')</small>'}
+  return '<b>'+sp(q)+' '+u+'</b>';
+}
+function qtyPlain(it,q){
+  if(!it)return ""+q;var u=it.unit;
+  if(it.pack_qty>1){var sb=split(it,q);if(sb[0]>0)return sb[0]+'박스'+(sb[1]>0?' + '+sb[1]+u:'')}
+  return sp(q)+u;
+}
+function evInfo(bid){
+  var E=(A.ev&&A.ev[bid])||[],r={E:E,un:[],nIm:0,nAp:0,base:null,via:{},kind:{},last:{}};
+  E.forEach(function(e){
+    if(e.seen_at||e.kind==="첫주문"||e.via==="승인")return;
+    r.un.push(e);if(e.via==="승인")r.nAp++;else r.nIm++;r.last[e.via]=e;
+    var b=e.before||{},a=e.after||{},k,all={};for(k in b)all[k]=1;for(k in a)all[k]=1;
+    for(k in all)if(+(b[k]||0)!==+(a[k]||0)){r.via[k]=e.via;r.kind[k]=e.kind}
+  });
+  if(r.un.length){var fo=E.filter(function(e){return e.kind==="첫주문"})[0];r.base=fo?(fo.after||{}):(r.un[0].before||{});r.firstAt=fo?fo.at:r.un[0].at}
+  return r;
+}
+function evChips(r){
+  var h="";
+  if(r.nIm){var e=r.last["즉시"];h+='<span>'+(e.kind==="취소"?'마감 전 취소':e.kind==="이동"?'다른 날짜로 이동':'마감 전 변경 '+r.nIm+'회')+' · '+(r.nIm>1&&e.kind!=="취소"&&e.kind!=="이동"?'마지막 ':'')+esc(fmtAt(e.at))+'</span>'}
+  return h?'<div class="evc">'+h+'</div>'+(r.firstAt?'<p class="bs">최초 접수('+esc(fmtAt(r.firstAt))+') 기준으로 바뀐 내용입니다</p>':''):"";
+}
+function evTable(bid,d,r,cur){
+  var base=r.base,rows=[],k,all={};
+  for(k in cur)all[k]=1;if(base)for(k in base)all[k]=1;
+  var ids=sortedIds(all);
+  if(!ids.length)return "";
+  ids.forEach(function(k){
+    var it=S.byId[k],c=cur[k]||0,o=base?(base[k]||0):0,cls=r.via[k]==="승인"?" ap":"",tag="",old="",tr="";
+    if(!r.via[k]){}else if(base&&c>0&&o===0)tag='<span class="tg2 nw">새로 추가</span>';
+    else if(base&&c>0&&o>0&&c!==o){tag='<span class="tg2'+cls+'">수량 변경</span>';old='<span class="old'+cls+'">'+esc(qtyPlain(it,o))+' → '+esc(qtyPlain(it,c))+'</span>'}
+    else if(c===0&&o>0){tr=' class="del"';tag='<span class="tg2 dl">'+(r.kind[k]==="이동"?'이동함':'삭제됨')+'</span>'}
+    rows.push('<tr'+tr+'><td class="nm"><span>'+esc(nm(k))+'</span>'+(tag?'<br>'+tag:'')+'</td><td class="q">'+(c>0?qtyHtml(it,c)+old:'<small>원래 '+esc(qtyPlain(it,o))+'</small>')+'</td></tr>');
+  });
+  return '<table><tr><th>품명</th><th>수량</th></tr>'+rows.join('')+'</table>';
+}
+function evHist(r){
+  var E=r.E;if(!E.length)return "";
+  var li=E.map(function(e){
+    var lab=e.kind==="첫주문"?"첫 주문":e.kind==="이동"?"날짜 이동":e.kind,det="";
+    if(e.kind==="첫주문"){det=' · '+Object.keys(e.after||{}).length+'개 품목'+(e.moved_from?' · '+fmt(e.moved_from)+'에서 이동해 옴':'')}
+    else if(e.kind==="이동"&&e.moved_to)det=' · '+fmt(e.moved_to)+'(으)로 이동';
+    else if(e.moved_from)det=' · '+fmt(e.moved_from)+'에서 이동해 옴';
+    if(e.via==="승인")det+=' · 사장님 승인'+(e.req_at?' ('+fmtAt(e.req_at)+' 요청)':'');
+    var u=!e.seen_at&&e.kind!=="첫주문";
+    return '<li class="'+(u?'u':'')+'"><span class="tm">'+esc(fmtAt(e.at))+'</span><b>'+esc(lab)+'</b>'+esc(det)+'</li>';
+  }).join('');
+  return '<details class="hx"'+(r.un.length?'':'')+'><summary>'+(E.length>1?'변경 이력 '+E.length+'건':'접수 이력')+'</summary><ul>'+li+'</ul></details>';
+}
 function visBr(d){return A.branches.filter(function(b){return b.active!==false||A.orders[b.id+"|"+d]})}
 function renderAdmin(){
   showTop("사장님 관리",true);$("bar").style.display="none";
@@ -425,17 +515,31 @@ function renderAdmin(){
   }).join(''):'<div class="empty">승인을 기다리는 요청이 없습니다.</div>';
   h+='<h3>거래처별 주문 내역</h3><label>납품일<input type="date" id="ad" value="'+d+'"></label><p class="note">'+(locked(d)?'납품일 당일 · 거래처 변경 불가':closed(d)?'접수 마감됨 · 자정 전까지 승인 요청 가능':'접수 중 · 마감 '+dl(d))+'</p>';
   var ok=BR.filter(function(b){return A.orders[b.id+"|"+d]}).length;
-  h+='<p class="note">접수 '+ok+'곳 · 미접수 '+(BR.length-ok)+'곳</p>';
-  h+='<p><button class="ghost" id="xb">엑셀로 내려받기</button></p>';
-  h+=BR.slice().sort(function(a,b){return (A.orders[b.id+"|"+d]?1:0)-(A.orders[a.id+"|"+d]?1:0)||a.id-b.id}).map(function(b){
-    var o=A.orders[b.id+"|"+d],n=o?Object.keys(o.q).length:0,pn=A.reqs.filter(function(r){return r.branch_id===b.id&&(r.delivery_date===d||r.to_date===d)}).length;
-    return '<div class="card"><div class="ch"><b>'+esc(b.name)+'</b><span>'+(n?n+'개 품목':'주문 없음')+'</span>'+(pn?'<span class="pill">승인 대기 '+pn+'</span>':'')+'</div>'+(n?tbl(o.q)+(o.memo?'<p>요청사항: '+esc(o.memo)+'</p>':''):'<div class="empty">이 날짜에 접수된 주문이 없습니다.</div>')+'</div>';
+  var EV={};BR.forEach(function(b){EV[b.id]=evInfo(b.id)});
+  var chn=BR.filter(function(b){return EV[b.id].un.length}).length,cIm=BR.filter(function(b){return EV[b.id].nIm}).length,cAp=BR.filter(function(b){return EV[b.id].nAp}).length;
+  if(A.fl==="chg"&&!chn)A.fl="all";
+  h+='<div class="fl"><button data-f="all" aria-pressed="'+(A.fl!=="chg")+'"><b>'+ok+'곳</b>접수</button><button class="c" data-f="chg" aria-pressed="'+(A.fl==="chg")+'"><b>'+chn+'곳</b>마감 전 변경(미확인)</button><button disabled style="opacity:1;cursor:default"><b>'+(BR.length-ok)+'곳</b>미접수</button></div>';
+  h+='<p class="lgd">주황 = 23시 전에 거래처가 직접 바꿔 <b>바로 반영된</b> 변경이며, <b>최초 접수</b>와 비교해 표시합니다. 내용을 보신 뒤 <b>확인함</b>을 누르면 표시가 사라집니다. 23시 이후 변경은 기존처럼 위쪽 <b>승인 대기함</b>에서 기존/반영 후를 비교해 승인·거절합니다.</p>';
+  if(A.fl==="chg")BR=BR.filter(function(b){return EV[b.id].un.length});
+  h+='<p><button class="ghost" id="xb">엑셀로 내려받기</button>'+(chn?' <button class="ghost" id="sa">모두 확인함</button>':'')+'</p>';
+  h+=BR.slice().sort(function(a,b){return ((EV[b.id].un.length?2:0)+(A.orders[b.id+"|"+d]?1:0))-((EV[a.id].un.length?2:0)+(A.orders[a.id+"|"+d]?1:0))||a.id-b.id}).map(function(b){
+    var o=A.orders[b.id+"|"+d],n=o?Object.keys(o.q).length:0,pn=A.reqs.filter(function(r){return r.branch_id===b.id&&(r.delivery_date===d||r.to_date===d)}).length,r=EV[b.id],cur=o?o.q:{},t=evTable(b.id,d,r,cur);
+    return '<div class="card'+(r.un.length?' ev'+(r.nAp?' ap':''):'')+'"><div class="ch"><b>'+esc(b.name)+'</b><span>'+(n?n+'개 품목':'주문 없음')+'</span>'+(pn?'<span class="pill">승인 대기 '+pn+'</span>':'')+'</div>'+evChips(r)+(t||'<div class="empty">이 날짜에 접수된 주문이 없습니다.</div>')+(o&&o.memo?'<p>요청사항: '+esc(o.memo)+'</p>':'')+evHist(r)+(r.un.length?'<button class="okb" data-seen="'+b.id+'">확인함</button>':'')+'</div>';
   }).join('');
   h+='<h3>처리 이력</h3>'+(A.log.length?'<ul class="log">'+A.log.map(function(x){return '<li>'+esc(fmtAt(x.at))+' '+esc(x.text)+'</li>'}).join('')+'</ul>':'<div class="empty">아직 처리 내역이 없습니다.</div>');
   $("app").innerHTML=h;bindTabs();
   $("ad").onchange=function(e){A.date=e.target.value||tmr();loadAdmin()};
   $("xb").onclick=exportXlsx;
+  document.querySelectorAll("button[data-seen]").forEach(function(b){b.onclick=function(){markSeen(+b.dataset.seen)}});
+  if($("sa"))$("sa").onclick=function(){markSeen(0)};
+  document.querySelectorAll(".fl button[data-f]").forEach(function(b){b.onclick=function(){A.fl=b.dataset.f;renderAdmin()}});
   document.querySelectorAll(".acts button[data-id]").forEach(function(b){b.onclick=function(){decide(+b.dataset.id,b.dataset.a==="1")}});
+}
+async function markSeen(bid){
+  if(A.busy)return;A.busy=true;
+  var r=bid?await sb.rpc("admin_mark_seen",{p_branch:bid,p_date:A.date}):await sb.rpc("admin_mark_seen_all",{p_date:A.date});
+  A.busy=false;if(r.error){fail(r.error);return}
+  await loadAdmin();
 }
 async function decide(id,okk){
   if(A.busy)return;
